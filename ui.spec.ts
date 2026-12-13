@@ -206,3 +206,24 @@ test.describe('iPhone 18 Pro 연속 탭',()=>{
   await expect(page.locator('#quit')).toBeVisible()
  })
 })
+
+test('시작 화면과 게임의 배경은 상단 끝까지, 조작부는 안전 영역 안에 표시',async({page})=>{
+ await page.setViewportSize({width:402,height:874})
+ await page.goto('./')
+ await expect(page.locator('meta[name=apple-mobile-web-app-status-bar-style]')).toHaveAttribute('content','black-translucent')
+ // 캡처에 보이는 상단 186 물리 픽셀을 3배율에서 재현한다.
+ await page.addStyleTag({content:':root{--safe-top:62px;--safe-bottom:34px}'})
+ await page.evaluate(()=>document.fonts.ready)
+ const top=async(selector:string)=>(await page.locator(selector).boundingBox())!.y
+ expect(await top('.space')).toBe(0)
+ expect(await top('#horizon')).toBeGreaterThanOrEqual(62)
+ expect(await top('.hero')).toBeGreaterThanOrEqual(62)
+ await page.screenshot({path:'test-results/inset-home.png'})
+ await page.tap('#start')
+ await expect(page.locator('output')).toHaveText('0')
+ expect(await top('.space')).toBe(0)
+ for(const control of ['#score','#pause','#stats','#pet'])expect(await top(control)).toBeGreaterThanOrEqual(62)
+ const drop=(await page.locator('#drop').boundingBox())!
+ expect(drop.y+drop.height).toBeLessThanOrEqual(874-34)
+ await page.screenshot({path:'test-results/inset-game.png'})
+})

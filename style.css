@@ -1,7 +1,10 @@
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:white;background:#100c34;font:bold 14px system-ui;text-align:center;overflow:hidden;overscroll-behavior:none}
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);background:#100c34}
+body{margin:0;color:white;font:bold 14px system-ui;text-align:center;overflow:hidden;overscroll-behavior:none}
 .space,.space:before,.space:after{position:fixed;inset:0;pointer-events:none}
 .space{overflow:hidden;background:radial-gradient(ellipse at 50% 104%,#fc91d9,transparent 45%),radial-gradient(ellipse at 90% 77%,#236cda,transparent 52%),radial-gradient(ellipse at 9% 65%,#803ae4,transparent 57%),linear-gradient(#0c0930,#361472)}
+/* 상태 표시줄 뒤로 별빛을 이어 주고, 불투명한 브라우저 상단과도 경계 없이 연결한다. */
+.space{mask-image:linear-gradient(transparent calc(0px - var(--safe-top)),#000 max(46px,var(--safe-top)))}
 .space:before,.space:after{content:"";inset:-10%;background:radial-gradient(circle,#fff9 1px,transparent 1.5px) 0 0/79px 61px,radial-gradient(circle,#ffdfff99 1px,transparent 2px) 7px 16px/113px 137px,radial-gradient(circle,#fff 1px,#a8eaff55 2px,transparent 6px) 0 0/197px 151px;transform:rotate(-8deg)}
 .space:after{transform:rotate(11deg) scale(.83);animation:twinkle 4s alternate infinite}
 @keyframes twinkle{to{opacity:.3}}
@@ -9,7 +12,7 @@ body{margin:0;color:white;background:#100c34;font:bold 14px system-ui;text-align
 .planet{width:min(23vw,21vh);aspect-ratio:1;top:12%;right:-5%;transform:rotate(-25deg);background:linear-gradient(175deg,#ffbbf7,#be6df5 25%,#9540e5 26%,#9554eb 37%,#7134cc 38%,#391888 65%);box-shadow:inset 6px 5px 12px #ffadfa,0 0 40px #dc5af955}
 .planet:after{content:"";position:absolute;inset:32% -39%;border:solid #eb94fb;border-width:0 8px 10px;border-radius:50%;box-shadow:0 5px #b061ff}
 .moon{width:max(145vw,110vh);aspect-ratio:1;left:50%;translate:-50%;top:88%;background:radial-gradient(circle,#0f0c32 67%,#452da2 69%,#8f86ff 70%,#deffff);box-shadow:0 0 10px #fff,0 0 40px #75e7ff}
-main,dialog{padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+main,dialog{padding:calc(7px + var(--safe-top)) max(8px,env(safe-area-inset-right)) max(7px,var(--safe-bottom)) max(8px,env(safe-area-inset-left))}
 body.home main{visibility:hidden}
 body:not(.home){touch-action:manipulation}
 main{position:relative;height:100dvh;display:grid;grid-template-rows:51px 1fr 55px;gap:7px;touch-action:none}
@@ -177,14 +180,14 @@ output{z-index:2}
 #horizon{
  display:none;position:absolute;pointer-events:none;
  width:min(37vw,21dvh,210px);aspect-ratio:4/3;
- left:max(0px,calc(50vw - 570px));top:max(env(safe-area-inset-top),7dvh);
- transform:rotate(-16deg);filter:drop-shadow(0 0 14px #fb845952);
+ left:max(0px,calc(50vw - 570px));top:max(var(--safe-top),7dvh);
+ transform:translateY(min(var(--safe-top),17%)) rotate(-16deg);filter:drop-shadow(0 0 14px #fb845952);
  mask-image:radial-gradient(ellipse closest-side,#000 58%,#000c 72%,transparent 100%);
 }
 .home #horizon{display:block}
 @media(min-aspect-ratio:3/5){
- #horizon{top:max(env(safe-area-inset-top),2dvh);left:max(env(safe-area-inset-left),2vw)}
+ #horizon{top:max(var(--safe-top),2dvh);left:max(env(safe-area-inset-left),2vw)}
 }
 @media(max-height:700px) and (max-aspect-ratio:3/5){
- #horizon{top:max(env(safe-area-inset-top),1dvh);width:28vw}
+ #horizon{top:max(var(--safe-top),1dvh);width:28vw}
 }
