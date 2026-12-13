@@ -47,7 +47,7 @@ h1{margin:0 0 20px;font-size:32px}
 .records div+div{border-left:1px solid #deceff40}
 .records strong{margin-top:4px;font-size:clamp(14px,4vw,21px);color:white}
 #best{color:#ffe36b}
-#start,#reset{width:100%;margin-top:18px}
+#start,#pauseActions{width:100%;margin-top:18px}
 #start{min-height:61px;font-size:21px;letter-spacing:1px;border-radius:21px}
 #start:before{content:"";display:inline-block;border:8px solid transparent;border-right:0;border-left:13px solid;margin-right:12px;filter:drop-shadow(0 2px #b62671)}
 .hints{display:flex;justify-content:space-evenly;margin-top:24px;color:#acefff;text-shadow:0 1px 4px #210c5e}
@@ -81,7 +81,7 @@ input{accent-color:#e84298;width:18px;height:18px}
 }
 @media(max-height:490px){
  .panel{padding:0}.menu{padding:12px 18px}h1{margin-bottom:10px;font-size:22px}
- .records{padding:8px 0}#start,#reset,details{margin-top:9px}#start{min-height:48px}
+ .records{padding:8px 0}#start,#pauseActions,details{margin-top:9px}#start{min-height:48px}
  .hints{margin-top:14px}
 }
 .quiet *,.quiet .space:after{animation:none}
@@ -156,3 +156,6 @@ output{font-size:clamp(24px,8vw,48px);text-shadow:0 3px #ec4797,0 5px #7f218e,0 
 /* 날아가는 악당은 게임판과 터치 영역을 공유하지 않는다. */
 canvas.flying{position:absolute;width:10%;height:auto;aspect-ratio:1;pointer-events:none;outline:none;box-shadow:none;border-radius:0;z-index:1}
 output{z-index:2}
+
+#pauseActions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#quit{background:linear-gradient(#908ada,#635ab5 47%,#49408f 50%,#635cb4);box-shadow:inset 0 3px #fff4,0 4px #28205d,0 6px 12px #14073255}

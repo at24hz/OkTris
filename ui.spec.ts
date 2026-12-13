@@ -90,3 +90,40 @@ test('서로 다른 악당이 한 줄을 완성한 뒤에도 조작 가능',asyn
  await expect(page.locator('#hold')).toBeDisabled()
  await expect(page.locator('.flying')).toHaveCount(0)
 })
+
+test('폭발 음성과 그만 하기 후 기록 유지 및 새 판 시작',async({page})=>{
+ await page.addInitScript(()=>{
+  const start=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   document.body.dataset.voices=String(Number(document.body.dataset.voices||0)+1)
+   return start.apply(this,args)
+  }
+  const pieces=[0,.75,0]
+  const random=Math.random
+  Math.random=()=>pieces.shift()??random()
+ })
+ await page.setViewportSize({width:402,height:874})
+ await page.goto('./')
+ await expect(page.locator('#quit')).toBeHidden()
+ await page.tap('#start')
+ await expect(page.locator('output')).toHaveText('0')
+ for(const offset of [-3,0,3]){
+  for(let i=0;i<Math.abs(offset);i++)await page.keyboard.press(offset<0?'ArrowLeft':'ArrowRight')
+  await page.keyboard.press('Space')
+ }
+ await expect(page.locator('body')).toHaveAttribute('data-voices','2')
+ await page.tap('#pause')
+ await expect(page.locator('#quit')).toBeVisible()
+ await page.screenshot({path:'test-results/pause.png'})
+ await page.tap('#quit')
+ await expect(page.locator('#start')).toHaveText('게임 시작')
+ await expect(page.locator('#quit')).toBeHidden()
+ await expect(page.locator('#best')).toHaveText('100')
+ await expect(page.locator('#total')).toHaveText('1')
+ await page.tap('#start')
+ await expect(page.locator('#score')).toHaveText('000000')
+ await page.tap('#pause')
+ await page.tap('#quit')
+ await page.waitForTimeout(1500)
+ await expect(page.locator('#start')).toBeVisible()
+})

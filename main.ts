@@ -1,3 +1,4 @@
+import {createVoices,cry} from './sound.ts'
 import {watchUpdates} from './updates.ts'
 import {Game,preview} from './game.ts'
 import {colors,villains,face,impact,sky} from './graphics.ts'
@@ -12,6 +13,7 @@ villains.forEach((sprite,i)=>{
  document.getElementById('enemy'+i)?.setAttribute('href',url)
 })
 let g=new Game(),running=false,last=0,serial=0,audio:AudioContext|undefined
+let voices:AudioBuffer[]|undefined
 let best=Number(localStorage.best||0),total=Number(localStorage.total||0),record=Number(localStorage.record||0)
 const checked=(id:string)=>(el(id) as HTMLInputElement).checked
 for(const id of ['left','sound','fx']){
@@ -77,14 +79,15 @@ function menu(title:string){
  el('record').textContent='×'+record
  pointer=-1
  msg.style.opacity='0'
- el('reset').hidden=title!=='일시정지'
+ el('pauseActions').hidden=title!=='일시정지'
  el('start').textContent=g.over?'다시 도전':title==='OkTris'?'게임 시작':'계속하기'
- modal.showModal()
+ if(!modal.open)modal.showModal()
 }
 modal.oncancel=e=>e.preventDefault()
 function begin(reset=false){
  if(reset||g.over)g=new Game()
  audio??=new AudioContext();void audio.resume()
+ voices??=createVoices(audio)
  document.body.classList.remove('home')
  document.querySelector('details')!.open=false
  tick=-1
@@ -101,6 +104,14 @@ function begin(reset=false){
 }
 el('start').onclick=()=>begin()
 el('reset').onclick=()=>begin(true)
+el('quit').onclick=()=>{
+ g=new Game()
+ document.querySelector('details')!.open=false
+ menu('OkTris')
+ modal.scrollTop=0
+ el('start').focus({preventScroll:true})
+ refresh?.()
+}
 function pause(){if(!modal.open)menu('일시정지')}
 el('pause').onclick=pause
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
@@ -115,9 +126,10 @@ function step(drop=0){
  if(n<0)return
  total+=n;best=Math.max(best,g.score);record=Math.max(record,g.combo)
  Object.assign(localStorage,{best,total,record})
- if(audio&&checked('sound')){
+ if(audio&&checked('sound')&&n&&voices)cry(audio,voices,n,id)
+ if(audio&&checked('sound')&&!n){
   const o=audio.createOscillator(),gain=audio.createGain()
-  o.frequency.value=n?510+90*n:145;gain.gain.value=.07
+  o.frequency.value=145;gain.gain.value=.07
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18)
   o.connect(gain).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)
  }
