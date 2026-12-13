@@ -1,0 +1,1 @@
+{"name":"oktris","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","test":"vitest run game.test.ts","e2e":"playwright test ui.spec.ts"},"devDependencies":{"typescript":"~5.9.3","vite":"^7.2.0","vitest":"^4.0.0","@playwright/test":"^1.56.0"}}

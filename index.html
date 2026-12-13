@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100d29"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><title>OkTris</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><div id="pet"><svg viewBox="0 0 110 104">
+<g fill="#fff4fa" stroke="#64357e" stroke-width="3"><g id="ears"><rect x="22" y="4" width="24" height="61" rx="13" transform="rotate(-12 34 50)"/><rect x="63" y="2" width="24" height="60" rx="13" transform="rotate(12 75 50)"/></g><ellipse cx="55" cy="65" rx="44" ry="34"/></g>
+<path fill="#ff99be" d="M27 36Q11 -8 35 35M73 34Q92 -8 82 37"/><path fill="#ff9abe" d="M19 72a8 5 0 1 0 16 0a8 5 0 1 0-16 0M75 72a8 5 0 1 0 16 0a8 5 0 1 0-16 0"/>
+<g id="eyes" fill="#311747"><ellipse cx="36" cy="61" rx="5" ry="7"/><ellipse cx="74" cy="61" rx="5" ry="7"/></g><path d="M47 68q4 8 8 0q4 8 8 0" stroke="#311747" stroke-width="3" fill="none"/>
+<path fill="#ffdc54" stroke="#ff953f" stroke-width="2" d="M84 22l6 11 13 2-10 9 2 13-11-6-12 6 3-13-10-9 13-2Z"/></svg></div>
+<div><small>SCORE</small><strong id="score"></strong></div><div id="stats"></div><button id="pause" aria-label="일시정지">Ⅱ</button></header>
+<section><canvas></canvas><output></output></section>
+<footer><div><small>NEXT</small><div id="next"></div></div><button id="hold">HOLD<div id="saved"></div></button><button id="drop">▼ DROP</button></footer>
+</main>
+<dialog><h1>OkTris</h1><p></p><button id="start">게임 시작</button><button id="reset">다시 시작</button><details><summary>설정</summary><label><input type="checkbox" id="left">왼손잡이</label><label><input type="checkbox" checked id="sound">소리</label><label><input type="checkbox" checked id="fx">효과</label></details></dialog>
+<script type="module" src="./main.ts"></script></body></html>

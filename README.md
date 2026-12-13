@@ -1,0 +1,18 @@
+# OkTris
+
+우주 토끼 모찌와 함께 줄을 지우는 터치 블록 퍼즐입니다. 탭으로 회전하고 좌우로 밀어 이동합니다. 아래로 밀면 빠르게 내려갑니다. HOLD는 한 번 보관하고 DROP은 즉시 착지합니다. 키보드는 방향키, C, 스페이스바, Esc를 사용합니다.
+
+## 실행과 검사
+
+Node 22.18 이상에서 다음 명령을 실행합니다.
+
+```sh
+npm install
+npm run dev
+```
+
+개발 주소는 http://localhost:5173/OkTris/ 입니다. npm test로 게임 규칙을 확인합니다. npx playwright install webkit 이후 npm run e2e로 화면 전환을 확인합니다. npm run build로 dist를 생성합니다. node preview.mjs는 상위 폴더에 오프라인 미리보기 HTML을 생성합니다.
+
+## 배포
+
+GitHub Pages의 배포 소스를 GitHub Actions로 선택하면 main 푸시 시 테스트와 배포가 진행됩니다. iPhone Safari에서 배포 주소를 열고 공유 메뉴에서 홈 화면에 추가하세요. 첫 접속 시 캐시 저장이 끝나면 오프라인에서도 실행할 수 있습니다.
