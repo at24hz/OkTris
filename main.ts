@@ -70,7 +70,21 @@ new ResizeObserver(()=>{
  const unit=Math.max(1,Math.round(canvas.clientWidth*devicePixelRatio/10))
  canvas.width=unit*10;canvas.height=unit*18;draw()
 }).observe(canvas)
+const dance=el('dance')
+function celebrate(){
+ running=false
+ pointer=-1
+ const token=++serial
+ dance.hidden=false
+ window.setTimeout(()=>{
+  if(token!==serial)return
+  dance.hidden=true
+  last=performance.now()
+  running=true
+ },3350)
+}
 function menu(title:string){
+ dance.hidden=true
  running=false;serial++
  document.querySelector('h1')!.textContent=title
  document.body.classList.toggle('home',title==='OkTris')
@@ -135,6 +149,7 @@ function step(drop=0){
  }
  if(checked('fx')){
   impact(canvas.parentElement!,x,y,shape,id,g.cleared,drop)
+  if(n>=4&&!g.over)celebrate()
   el('pet').animate([
    {transform:'none'},
    {transform:n>1?'translateY(-10%) rotate(-18deg) scale(1.14)':n?'translateY(-12%)':'scale(1.08,.92)'},

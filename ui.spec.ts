@@ -66,6 +66,13 @@ test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
  await page.waitForTimeout(280)
  await page.screenshot({path:'test-results/clear.png'})
  await expect(page.locator('.flying')).toHaveCount(0)
+ await expect(page.locator('#dance')).toBeVisible()
+ await page.tap('#hold')
+ await expect(page.locator('#hold')).toBeEnabled()
+ await page.screenshot({path:'test-results/dance.png'})
+ await expect(page.locator('#dance')).toBeHidden()
+ await page.tap('#hold')
+ await expect(page.locator('#hold')).toBeDisabled()
 })
 
 test('서로 다른 악당이 한 줄을 완성한 뒤에도 조작 가능',async({page})=>{
@@ -83,6 +90,7 @@ test('서로 다른 악당이 한 줄을 완성한 뒤에도 조작 가능',asyn
   await page.keyboard.press('Space')
  }
  await expect(page.locator('.flying')).toHaveCount(10)
+ await expect(page.locator('#dance')).toBeHidden()
  await expect(page.locator('#score')).toHaveText('000100')
  await page.waitForTimeout(320)
  await page.screenshot({path:'test-results/flight.png'})

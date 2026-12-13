@@ -159,3 +159,35 @@ output{z-index:2}
 
 #pauseActions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #quit{background:linear-gradient(#908ada,#635ab5 47%,#49408f 50%,#635cb4);box-shadow:inset 0 3px #fff4,0 4px #28205d,0 6px 12px #14073255}
+
+#dance{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse,#9948ebaa,#170a47cd 68%);animation:stage 2.8s .55s both}
+#dance svg{position:absolute;left:3%;top:19%;width:94%;overflow:visible;filter:drop-shadow(0 0 8px #cc8bff77);animation:entrance 2.8s .55s both}
+@keyframes stage{0%,100%{opacity:0}10%,90%{opacity:1}}
+@keyframes entrance{
+ 0%{transform:translateY(45%) scale(.3) rotate(-15deg)}
+ 12%{transform:translateY(-6%) scale(1.04)}
+ 18%,86%{transform:none}
+ 93%{transform:translateY(-8%) scale(1.04)}
+ 100%{transform:translateY(-48%) scale(.3) rotate(14deg)}
+}
+.hips{transform-origin:170px 240px;animation:shake .54s ease-in-out infinite}
+.tail{transform-origin:170px 271px;animation:fluff .27s ease-in-out infinite}
+.sway{transform-origin:170px 257px;animation:rock .54s ease-in-out infinite reverse}
+.groove{transform-origin:170px 201px;animation:rock .54s -.08s ease-in-out infinite}
+.toe{animation:stepUp .54s ease-in-out infinite}
+.toe.other{animation-delay:-.27s}
+.notes{animation:music .54s ease-in-out infinite}
+.wiggle{animation:twinkle .135s alternate infinite}
+@keyframes shake{
+ 0%,100%{transform:translateX(-21px) rotate(10deg)}
+ 25%,75%{transform:translateY(6px) scale(1.03,.94)}
+ 50%{transform:translateX(21px) rotate(-10deg)}
+}
+@keyframes rock{
+ 0%,100%{transform:translateX(6px) rotate(9deg)}
+ 25%,75%{transform:translateY(7px)}
+ 50%{transform:translateX(-6px) rotate(-9deg)}
+}
+@keyframes fluff{50%{transform:translateY(-7px) scale(1.14)}}
+@keyframes stepUp{0%,52%,100%{transform:none}76%{transform:translateY(-16px) rotate(15deg)}}
+@keyframes music{50%{transform:translateY(-14px);opacity:.65}}
