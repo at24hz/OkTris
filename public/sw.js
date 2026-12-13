@@ -2,7 +2,7 @@ const version='oktris-BUILD_ID'
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  const html=await fetch('./',{cache:'reload'})
- const assets=[...(await html.clone().text()).matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1])
+ const assets=[...(await html.clone().text()).matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]).filter(url=>!url.startsWith('#'))
  await cache.addAll([...new Set([...assets,'./small.png'])])
  await cache.put('./',html)
 })())

@@ -1,13 +1,89 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100d29"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><title>OkTris</title><link rel="stylesheet" href="./style.css"></head>
-<body><main>
-<header><div id="pet"><svg viewBox="0 0 110 104">
-<g fill="#fff4fa" stroke="#64357e" stroke-width="3"><g id="ears"><rect x="22" y="4" width="24" height="61" rx="13" transform="rotate(-12 34 50)"/><rect x="63" y="2" width="24" height="60" rx="13" transform="rotate(12 75 50)"/></g><ellipse cx="55" cy="65" rx="44" ry="34"/></g>
-<path fill="#ff99be" d="M27 36Q11 -8 35 35M73 34Q92 -8 82 37"/><path fill="#ff9abe" d="M19 72a8 5 0 1 0 16 0a8 5 0 1 0-16 0M75 72a8 5 0 1 0 16 0a8 5 0 1 0-16 0"/>
-<g id="eyes" fill="#311747"><ellipse cx="36" cy="61" rx="5" ry="7"/><ellipse cx="74" cy="61" rx="5" ry="7"/></g><path d="M47 68q4 8 8 0q4 8 8 0" stroke="#311747" stroke-width="3" fill="none"/>
-<path fill="#ffdc54" stroke="#ff953f" stroke-width="2" d="M84 22l6 11 13 2-10 9 2 13-11-6-12 6 3-13-10-9 13-2Z"/></svg></div>
-<div><small>SCORE</small><strong id="score"></strong></div><div id="stats"></div><button id="pause" aria-label="일시정지">Ⅱ</button></header>
-<section><canvas></canvas><output></output></section>
-<footer><div><small>NEXT</small><div id="next"></div></div><button id="hold">HOLD<div id="saved"></div></button><button id="drop">▼ DROP</button></footer>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100c34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<title>OkTris</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="fur" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fff6ff"/><stop offset="1" stop-color="#d9b5ff"/></linearGradient>
+ <linearGradient id="visor" x2=".5" y2="1"><stop stop-color="#acffff" stop-opacity=".8"/><stop offset=".5" stop-color="#61aaff" stop-opacity=".25"/><stop offset="1" stop-color="#9e66ff"/></linearGradient>
+ <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fffac0"/><stop offset=".5" stop-color="#ffdf4a"/><stop offset="1" stop-color="#ff922b"/></linearGradient>
+ <path id="star" d="M0-23Q4-24 9-11L22-8Q26-6 15 5L16 19Q14 22 0 15Q-17 24-17 17L-15 5Q-28-7-22-8L-9-11Q-4-24 0-23Z" fill="url(#gold)" stroke="#ffab35" stroke-width="2"/>
+ <g id="ear"><rect width="35" height="88" rx="20" fill="url(#fur)"/><rect x="9" y="12" width="17" height="66" rx="10" fill="#ff92bf" stroke="none"/></g>
+ <g id="eye"><ellipse rx="8" ry="11" fill="#351957"/><circle cx="-2" cy="-4" r="3" fill="white"/><circle cx="2" cy="6" r="2" fill="#9254df"/></g>
+ <g id="bunny">
+  <g stroke="#512780" stroke-width="4">
+   <use href="#ear" transform="translate(54 8) rotate(-14 17 80)"/>
+   <use href="#ear" transform="translate(110 6) rotate(14 17 80)"/>
+   <rect x="4" y="101" width="192" height="42" rx="20" fill="#998aff"/>
+   <ellipse cx="100" cy="111" rx="84" ry="70" fill="url(#visor)" stroke="#acfaff"/>
+   <ellipse cx="100" cy="119" rx="73" ry="55" fill="url(#fur)"/>
+  </g>
+  <path d="M33 91Q43 66 71 58M147 65L154 70" stroke="white" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <g fill="#ff8db8"><ellipse cx="52" cy="134" rx="12" ry="7"/><ellipse cx="148" cy="134" rx="12" ry="7"/></g>
+  <g class="eyes"><use href="#eye" x="69" y="117"/><use href="#eye" x="131" y="117"/></g>
+  <path d="M88 129Q93 136 100 129Q107 136 112 129M92 133Q100 151 108 133" fill="#ff789a" stroke="#401c60" stroke-width="3.5" stroke-linecap="round"/>
+  <use href="#star" transform="translate(161 78) rotate(14) scale(.81)"/>
+ </g>
+ <g id="jewel">
+  <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" stroke="#ffffffa8" stroke-width="2"/>
+  <path d="M4 22Q19 38 36 21V29Q36 37 28 37H12Q4 37 4 29" fill="#501086" opacity=".3"/>
+  <path d="M7 15Q7 7 17 7H25" stroke="white" opacity=".84" stroke-width="4" stroke-linecap="round" fill="none"/>
+ </g>
+</defs>
+</svg>
+<div class="space" aria-hidden="true"><div class="planet"></div><div class="moon"></div></div>
+<main>
+<header>
+<div id="pet"><svg viewBox="0 0 200 186"><use href="#bunny"/></svg></div>
+<div><small>SCORE</small><strong id="score"></strong></div><div id="stats"></div>
+<button id="pause" aria-label="일시정지"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect width="6" height="18" rx="2"/><rect x="10" width="6" height="18" rx="2"/></svg></button>
+</header>
+<section><div class="board"><canvas aria-label="블록 게임판"></canvas><output></output></div></section>
+<footer>
+<div><small>NEXT</small><div id="next"></div></div>
+<button id="hold">HOLD<span id="saved"></span></button>
+<button id="drop"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m2 2 6 5 6-5M2 9l6 5 6-5" stroke="white" stroke-width="3" fill="none"/></svg> DROP</button>
+</footer>
 </main>
-<dialog><h1>OkTris</h1><p></p><button id="start">게임 시작</button><button id="reset">다시 시작</button><details><summary>설정</summary><label><input type="checkbox" id="left">왼손잡이</label><label><input type="checkbox" checked id="sound">소리</label><label><input type="checkbox" checked id="fx">효과</label></details></dialog>
+<dialog aria-labelledby="title">
+<div class="panel">
+<div class="hero" aria-hidden="true">
+<svg viewBox="0 0 400 304">
+ <g class="float">
+  <g transform="translate(35 103) rotate(-19)" color="#46d4fc"><use href="#jewel"/><use href="#jewel" y="40"/><use href="#jewel" x="40" y="40"/></g>
+  <g transform="translate(312 108) rotate(18) scale(.88)" color="#ff84c1"><use href="#jewel"/><use href="#jewel" x="40"/><use href="#jewel" x="40" y="40"/></g>
+  <use href="#star" transform="translate(82 47) rotate(-20) scale(.59)"/><use href="#star" transform="translate(347 70) rotate(20) scale(.48)"/>
+ </g>
+ <g transform="translate(99 6) rotate(6 100 120)"><use href="#bunny"/></g>
+ <g transform="translate(14 181) skewX(-6)">
+ <g id="logo" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="21">
+  <rect x="16" y="14" width="44" height="70" rx="22" stroke="#73faff"/>
+  <path d="M90 13V84M131 13L92 48L132 84" stroke="#65ffc0"/>
+  <path d="M159 14H209M184 14V84" stroke="#ffe158"/>
+  <path d="M234 84V14H257C289 14 286 51 257 51H237M254 53L278 84" stroke="#ff9b58"/>
+  <path d="M304 14V84" stroke="#ff75b3"/>
+  <path d="M371 20C343 -1 309 36 352 49C397 63 358 100 330 78" stroke="#c599ff"/>
+ </g></g>
+ <g fill="url(#fur)" stroke="#512780" stroke-width="3"><ellipse cx="141" cy="184" rx="20" ry="15"/><ellipse cx="259" cy="184" rx="20" ry="15"/></g>
+ <path d="M30 183q11 0 13-18 2 18 13 18-11 0-13 18-2-18-13-18M306 246q9 0 11-14 2 14 11 14-9 0-11 14-2-14-11-14" fill="white"/>
+</svg>
+</div>
+<div class="menu">
+<h1 id="title">OkTris</h1>
+<div class="records"><div>최고 점수<strong id="best"></strong></div><div>누적 줄<strong id="total"></strong></div><div>최고 콤보<strong id="record"></strong></div></div>
+<button id="start">게임 시작</button><button id="reset">다시 시작</button>
+<div class="hints"><span>탭 <em>회전</em></span><span>↔ <em>이동</em></span><span>↓ <em>내리기</em></span></div>
+<details><summary>조작법 및 설정</summary>
+<p>HOLD로 블록을 보관하고 DROP으로 즉시 내려놓으세요. 가로줄을 연속으로 채우면 콤보 점수를 얻어요.</p>
+<label><input type="checkbox" id="left">왼손잡이</label><label><input type="checkbox" checked id="sound">소리</label><label><input type="checkbox" checked id="fx">효과</label>
+</details>
+</div></div>
+</dialog>
 <script type="module" src="./main.ts"></script></body></html>

@@ -8,6 +8,7 @@ let best=Number(localStorage.best||0),total=Number(localStorage.total||0),record
 const checked=(id:string)=>(el(id) as HTMLInputElement).checked
 for(const id of ['left','sound','fx']){
  const input=el(id) as HTMLInputElement
+ if(id==="fx"&&matchMedia("(prefers-reduced-motion: reduce)").matches)input.checked=false
  if(localStorage[id]!=null)input.checked=localStorage[id]=='true'
  const apply=()=>{localStorage[id]=String(input.checked);document.body.classList.toggle('left',checked('left'));document.body.classList.toggle('quiet',!checked('fx'))}
  input.onchange=apply;apply()
@@ -19,15 +20,18 @@ function mini(id:number){
 function draw(){
  const c=canvas.width/10
  ctx.setTransform(c,0,0,c,0,0)
- ctx.fillStyle='#100e29';ctx.fillRect(0,0,10,18)
+ const bg=ctx.createLinearGradient(0,0,0,18)
+ bg.addColorStop(0,'#0b0924');bg.addColorStop(1,'#1a113c')
+ ctx.fillStyle=bg;ctx.fillRect(0,0,10,18)
  function tile(x:number,y:number,id:number,ghost=false){
   ctx.beginPath();ctx.roundRect(x+.035,y+.035,.93,.93,.2)
-  if(!id){ctx.fillStyle='#201c4077';ctx.fill();return}
-  if(ghost){ctx.strokeStyle=colors[id]+'89';ctx.lineWidth=.045;ctx.stroke();return}
+  if(!id){ctx.fillStyle='#9085ff10';ctx.fill();return}
+  if(ghost){ctx.fillStyle=colors[id]+'24';ctx.fill();ctx.strokeStyle=colors[id]+'ae';ctx.lineWidth=.045;ctx.stroke();return}
   const grad=ctx.createLinearGradient(x,y,x+.22,y+1)
   grad.addColorStop(0,'white');grad.addColorStop(.23,colors[id]);grad.addColorStop(.72,colors[id]);grad.addColorStop(1,'#41167a')
   ctx.fillStyle=grad;ctx.fill()
-  ctx.fillStyle='#ffffff99';ctx.beginPath();ctx.roundRect(x+.15,y+.14,.33,.09,.05);ctx.fill()
+  ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.roundRect(x+.09,y+.08,.82,.39,.16);ctx.fill()
+  ctx.fillStyle='#ffffffd9';ctx.beginPath();ctx.roundRect(x+.15,y+.14,.33,.09,.05);ctx.fill()
  }
  g.board.forEach((r,y)=>r.forEach((v,x)=>tile(x,y,v)))
  const land=g.landing
@@ -37,7 +41,7 @@ function draw(){
  el('next').innerHTML=g.queue.map(mini).join('')
  el('saved').innerHTML=mini(g.held)
  ;(el('hold') as HTMLButtonElement).disabled=g.used
- el('eyes').style.translate=(g.x-4)+'px'
+ el('pet').style.translate=(g.x-4)+'px'
  canvas.style.setProperty('--glow',g.board[3].some(Boolean)?'#ff5577':colors[3+g.combo%5])
 }
 new ResizeObserver(()=>{
@@ -47,7 +51,12 @@ new ResizeObserver(()=>{
 function menu(title:string){
  running=false;serial++
  document.querySelector('h1')!.textContent=title
- document.querySelector('p')!.textContent='최고 '+best+' · 누적 '+total+'줄 · 콤보 '+record+'\n탭 회전 · 드래그 이동 · 아래로 밀기\nHOLD 보관 · DROP 즉시 낙하'
+ document.body.classList.toggle('home',title==='OkTris')
+ el('best').textContent=best.toLocaleString()
+ el('total').textContent=total.toLocaleString()
+ el('record').textContent='×'+record
+ pointer=-1
+ msg.style.opacity='0'
  el('reset').hidden=title!=='일시정지'
  el('start').textContent=g.over?'다시 도전':title==='OkTris'?'게임 시작':'계속하기'
  modal.showModal()
@@ -56,6 +65,8 @@ modal.oncancel=e=>e.preventDefault()
 function begin(reset=false){
  if(reset||g.over)g=new Game()
  audio??=new AudioContext();void audio.resume()
+ document.body.classList.remove('home')
+ document.querySelector('details')!.open=false
  modal.close();draw()
  const token=++serial
  let n=3
@@ -72,7 +83,10 @@ el('reset').onclick=()=>begin(true)
 function pause(){if(!modal.open)menu('일시정지')}
 el('pause').onclick=pause
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
-window.addEventListener('resize',pause)
+let layout=innerWidth
+window.addEventListener('resize',()=>{
+ if(Math.abs(layout-innerWidth)>20){layout=innerWidth;pause()}
+})
 function step(){
  const n=g.step()
  last=performance.now()
@@ -115,7 +129,7 @@ el('hold').onclick=()=>action('c')
 document.onkeydown=e=>{if(e.key==='Escape')pause();else if(running){e.preventDefault();action(e.key)}}
 let x=0,y=0,moved=false,pointer=-1
 canvas.onpointerdown=e=>{
- if(!running)return
+ if(!running||pointer!==-1)return
  canvas.setPointerCapture(e.pointerId);pointer=e.pointerId;x=e.clientX;y=e.clientY;moved=false
 }
 canvas.onpointermove=e=>{
@@ -123,13 +137,13 @@ canvas.onpointermove=e=>{
  const d=canvas.clientWidth/14
  if(d<1)return
  while(Math.abs(e.clientX-x)>=d){const dir=Math.sign(e.clientX-x);action(dir>0?'ArrowRight':'ArrowLeft');x+=dir*d;moved=true}
- while(e.clientY-y>=d&&running){action('ArrowDown');y+=d;moved=true}
+ while(e.clientY-y>=d&&running){const before=g.y;action('ArrowDown');y+=d;moved=true;if(g.y<=before){pointer=-1;break}}
 }
-canvas.onpointerup=e=>{if(pointer===e.pointerId&&!moved)action('ArrowUp');pointer=-1}
+canvas.onpointerup=e=>{if(pointer!==e.pointerId)return;if(!moved)action('ArrowUp');pointer=-1}
 canvas.onpointercancel=()=>pointer=-1
 function frame(now:number){
  if(running&&now-last>=Math.max(95,850*.84**(g.level-1)))action('ArrowDown')
  requestAnimationFrame(frame)
 }
 menu('OkTris');requestAnimationFrame(frame)
-if('serviceWorker' in navigator && !location.port)navigator.serviceWorker.register('./sw.js')
+if('serviceWorker' in navigator && document.querySelector('script[src*="/assets/"]'))navigator.serviceWorker.register('./sw.js')
