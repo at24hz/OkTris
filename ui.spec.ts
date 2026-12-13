@@ -153,3 +153,56 @@ test('블랙홀은 시작 화면에서만 표시하고 오프라인 영상 구�
  await expect(video).toBeHidden()
  expect(await video.evaluate(v=>(v as HTMLVideoElement).paused)).toBe(true)
 })
+
+test.describe('iPhone 18 Pro 연속 탭',()=>{
+ test.use({isMobile:true,deviceScaleFactor:3,viewport:{width:402,height:874}})
+ test('화면 배율은 유지하고 탭마다 한 번씩 회전한다',async({page})=>{
+  await page.addInitScript(()=>{
+   Math.random=()=>.32 // T 모양
+   localStorage.setItem('fx','false')
+   document.addEventListener('touchend',event=>{
+    if(event.target instanceof HTMLCanvasElement && event.defaultPrevented)
+     document.body.dataset.handled=String(Number(document.body.dataset.handled||0)+1)
+   })
+  })
+  await page.goto('./')
+  await page.tap('#start')
+  await expect(page.locator('output')).toHaveText('0')
+  const view=()=>page.evaluate(()=>{
+   const v=visualViewport!
+   return [v.scale,v.offsetLeft,v.offsetTop,v.width,v.height]
+  })
+  const before=await view()
+  const board=page.locator('.board > canvas:first-child')
+  const taps=await page.evaluate(()=>{
+   const canvas=document.querySelector('canvas')!
+   const ctx=canvas.getContext('2d')!
+   const unit=canvas.width/10
+   const frames:string[]=[]
+   // 중력으로 한 칸 내려와도 맨 윗줄의 모양을 읽는다.
+   function read(){
+    for(let y=0;y<5;y++){
+     const row=[3,4,5].map(x=>Number(ctx.getImageData((x+.5)*unit,(y+.5)*unit,1,1).data[3]>180)).join('')
+     if(row!=='000'){frames.push(row);canvas.dataset.rows=frames.join(',');break}
+    }
+   }
+   read()
+   canvas.addEventListener('pointerup',read)
+   return frames[0]
+  })
+  expect(taps).toBe('010')
+  const box=(await board.boundingBox())!
+  for(let i=0;i<2;i++)await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+  await page.waitForTimeout(400)
+  expect(await view()).toEqual(before)
+  await expect(board).toHaveAttribute('data-rows','010,100,111')
+  await expect(page.locator('body')).toHaveAttribute('data-handled','2',{timeout:800})
+  for(const id of ['hold','drop','pause'])await expect(page.locator('#'+id)).toBeInViewport({ratio:1})
+  await page.tap('#hold')
+  await expect(page.locator('#hold')).toBeDisabled()
+  await page.tap('#drop')
+  await expect(page.locator('#hold')).toBeEnabled()
+  await page.tap('#pause')
+  await expect(page.locator('#quit')).toBeVisible()
+ })
+})

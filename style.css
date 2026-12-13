@@ -11,6 +11,7 @@ body{margin:0;color:white;background:#100c34;font:bold 14px system-ui;text-align
 .moon{width:max(145vw,110vh);aspect-ratio:1;left:50%;translate:-50%;top:88%;background:radial-gradient(circle,#0f0c32 67%,#452da2 69%,#8f86ff 70%,#deffff);box-shadow:0 0 10px #fff,0 0 40px #75e7ff}
 main,dialog{padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 body.home main{visibility:hidden}
+body:not(.home){touch-action:manipulation}
 main{position:relative;height:100dvh;display:grid;grid-template-rows:51px 1fr 55px;gap:7px;touch-action:none}
 header,footer{display:flex;align-items:center;justify-content:space-evenly;gap:5px}
 .left footer{flex-direction:row-reverse}
@@ -20,7 +21,7 @@ header,footer{display:flex;align-items:center;justify-content:space-evenly;gap:5
 @keyframes bob{50%{transform:translateY(-4px) rotate(6deg)}}
 small,#stats{color:#cdedff;font-size:11px;letter-spacing:1px;line-height:1.6;text-shadow:0 1px 3px #161035}
 strong{display:block;font:900 clamp(16px,5vw,26px) ui-monospace,monospace;text-shadow:0 0 14px #a980ff}
-section{position:relative;isolation:isolate;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
+section{touch-action:none;position:relative;isolation:isolate;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
 .board{position:relative;width:min(100cqw,55.555cqh);aspect-ratio:10/18}
 canvas{display:block;width:100%;height:100%;border-radius:12px;outline:2px solid var(--glow,#ae91ff);box-shadow:0 0 0 5px #1c144e,0 0 24px #ad8bff99;transition:outline-color .2s}
 output{position:absolute;top:24%;left:0;width:100%;color:#fff9cb;text-shadow:0 2px 6px #ff3891;font-size:24px;pointer-events:none;opacity:0}

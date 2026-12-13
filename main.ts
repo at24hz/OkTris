@@ -198,6 +198,12 @@ el('drop').onclick=()=>action(' ')
 el('hold').onclick=()=>action('c')
 document.onkeydown=e=>{if(e.key==='Escape')pause();else if(running){e.preventDefault();action(e.key)}}
 let x=0,y=0,moved=false,pointer=-1
+// 회전은 pointerup에서 처리한다. iOS의 연속 탭 확대만 게임판 영역에서 막는다.
+const playfield=canvas.closest('section')!
+playfield.addEventListener('touchend',event=>{
+ if(event.cancelable)event.preventDefault()
+},{passive:false})
+playfield.addEventListener('dblclick',event=>event.preventDefault())
 canvas.onpointerdown=e=>{
  if(!running||pointer!==-1)return
  canvas.setPointerCapture(e.pointerId);pointer=e.pointerId;x=e.clientX;y=e.clientY;moved=false
