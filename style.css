@@ -170,24 +170,31 @@ output{z-index:2}
  93%{transform:translateY(-8%) scale(1.04)}
  100%{transform:translateY(-48%) scale(.3) rotate(14deg)}
 }
-.hips{transform-origin:170px 240px;animation:shake .54s ease-in-out infinite}
-.tail{transform-origin:170px 271px;animation:fluff .27s ease-in-out infinite}
-.sway{transform-origin:170px 257px;animation:rock .54s ease-in-out infinite reverse}
-.groove{transform-origin:170px 201px;animation:rock .54s -.08s ease-in-out infinite}
-.toe{animation:stepUp .54s ease-in-out infinite}
-.toe.other{animation-delay:-.27s}
-.notes{animation:music .54s ease-in-out infinite}
-.wiggle{animation:twinkle .135s alternate infinite}
-@keyframes shake{
- 0%,100%{transform:translateX(-21px) rotate(10deg)}
- 25%,75%{transform:translateY(6px) scale(1.03,.94)}
- 50%{transform:translateX(21px) rotate(-10deg)}
+/* 목을 중심으로 한 번에 움직이고, 발은 반대편에 체중이 실릴 때만 든다. */
+#dance{--beat:.68s}
+.dancer,.groove,.toe,.tail,.notes{animation:weightShift var(--beat) ease-in-out infinite}
+.dancer{transform-origin:170px 206px;animation:weightShift var(--beat) ease-in-out infinite,kneeBend calc(var(--beat) / 2) ease-in-out infinite}
+.groove{transform-origin:170px 206px;animation-name:nod;animation-delay:-.045s}
+.tail{transform-origin:170px 262px;animation-name:bounceTail;animation-delay:.045s}
+.toe{animation-name:liftHeel;transform-origin:18px 14px}
+.toe.other{animation-delay:calc(var(--beat) / -2)}
+.notes{animation-name:music}
+.wiggle{animation:twinkle .17s ease-in-out alternate infinite}
+@keyframes weightShift{
+ 0%,100%{transform:translate(-5px,0) rotate(7deg)}
+ 50%{transform:translate(5px,0) rotate(-7deg)}
 }
-@keyframes rock{
- 0%,100%{transform:translateX(6px) rotate(9deg)}
- 25%,75%{transform:translateY(7px)}
- 50%{transform:translateX(-6px) rotate(-9deg)}
+@keyframes kneeBend{50%{translate:0 7px}}
+@keyframes nod{
+ 0%,100%{transform:rotate(-10deg)}
+ 50%{transform:rotate(10deg)}
 }
-@keyframes fluff{50%{transform:translateY(-7px) scale(1.14)}}
-@keyframes stepUp{0%,52%,100%{transform:none}76%{transform:translateY(-16px) rotate(15deg)}}
+@keyframes bounceTail{
+ 0%,100%{transform:translate(-4px,-3px) rotate(8deg)}
+ 50%{transform:translate(4px,-3px) rotate(-8deg)}
+}
+@keyframes liftHeel{
+ 0%,25%,75%,100%{transform:none}
+ 50%{transform:translate(-7px,-6px) rotate(12deg)}
+}
 @keyframes music{50%{transform:translateY(-14px);opacity:.65}}
