@@ -10,7 +10,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
  if(!build||requested&&requested!==build)throw Error('배포 파일의 버전이 다릅니다.')
  version=build
  const cache=await caches.open(prefix+version)
- const assets=[...text.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]).filter(url=>!url.startsWith('#'))
+ const assets=[...text.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]).filter(url=>!url.startsWith('#'))
  await cache.addAll([...new Set([...assets,'./small.png','./Jua.woff2'])].map(url=>new Request(url,{cache:'reload'})))
  await cache.put('./',html)
  await self.skipWaiting()
@@ -26,6 +26,17 @@ self.onfetch=event=>{
  event.respondWith((async()=>{
   const key=req.mode==='navigate'?'./':req
   const cached=version?await (await caches.open(prefix+version)).match(key):await caches.match(key)
+  // Safari가 오프라인에서 요청한 영상 구간만 돌려준다.
+  const range=req.headers.get('Range')?.match(/^bytes=(\d+)-(\d*)$/)
+  if(cached&&range&&cached.headers.get('Content-Type')?.startsWith('video/')){
+   const file=await cached.blob()
+   const start=Number(range[1]),end=Math.min(Number(range[2]||file.size-1),file.size-1)
+   if(start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+file.size}})
+   return new Response(file.slice(start,end+1),{status:206,headers:{
+    'Content-Type':file.type,'Accept-Ranges':'bytes','Content-Length':String(end-start+1),
+    'Content-Range':'bytes '+start+'-'+end+'/'+file.size
+   }})
+  }
   return cached||fetch(req)
  })())
 }

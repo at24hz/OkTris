@@ -1,3 +1,4 @@
+import {pose} from './dance.ts'
 import {createVoices,cry} from './sound.ts'
 import {watchUpdates} from './updates.ts'
 import {Game,preview} from './game.ts'
@@ -15,12 +16,21 @@ villains.forEach((sprite,i)=>{
 let g=new Game(),running=false,last=0,serial=0,audio:AudioContext|undefined
 let voices:AudioBuffer[]|undefined
 let best=Number(localStorage.best||0),total=Number(localStorage.total||0),record=Number(localStorage.record||0)
+const horizon=el('horizon') as HTMLVideoElement
+function syncVideo(){
+ if(!document.body.classList.contains('home')||document.hidden||document.body.classList.contains('quiet')){
+  horizon.pause()
+ }else{
+  horizon.muted=true
+  void horizon.play().catch(()=>{}) // 자동 재생이 제한되면 포스터를 표시한다.
+ }
+}
 const checked=(id:string)=>(el(id) as HTMLInputElement).checked
 for(const id of ['left','sound','fx']){
  const input=el(id) as HTMLInputElement
  if(id==="fx"&&matchMedia("(prefers-reduced-motion: reduce)").matches)input.checked=false
  if(localStorage[id]!=null)input.checked=localStorage[id]=='true'
- const apply=()=>{localStorage[id]=String(input.checked);document.body.classList.toggle('left',checked('left'));document.body.classList.toggle('quiet',!checked('fx'))}
+ const apply=()=>{localStorage[id]=String(input.checked);document.body.classList.toggle('left',checked('left'));document.body.classList.toggle('quiet',!checked('fx'));syncVideo()}
  input.onchange=apply;apply()
 }
 function mini(id:number){
@@ -75,7 +85,14 @@ function celebrate(){
  running=false
  pointer=-1
  const token=++serial
+ const start=performance.now()+550
  dance.hidden=false
+ function animate(now:number){
+  if(token!==serial||dance.hidden)return
+  pose(Math.max(0,(now-start)/1000))
+  requestAnimationFrame(animate)
+ }
+ animate(performance.now())
  window.setTimeout(()=>{
   if(token!==serial)return
   dance.hidden=true
@@ -88,6 +105,7 @@ function menu(title:string){
  running=false;serial++
  document.querySelector('h1')!.textContent=title
  document.body.classList.toggle('home',title==='OkTris')
+ syncVideo()
  el('best').textContent=best.toLocaleString()
  el('total').textContent=total.toLocaleString()
  el('record').textContent='×'+record
@@ -103,6 +121,7 @@ function begin(reset=false){
  audio??=new AudioContext();void audio.resume()
  voices??=createVoices(audio)
  document.body.classList.remove('home')
+ syncVideo()
  document.querySelector('details')!.open=false
  tick=-1
  modal.close();draw()
@@ -128,7 +147,7 @@ el('quit').onclick=()=>{
 }
 function pause(){if(!modal.open)menu('일시정지')}
 el('pause').onclick=pause
-document.onvisibilitychange=()=>{if(document.hidden)pause()}
+document.onvisibilitychange=()=>{if(document.hidden)pause();syncVideo()}
 let layout=innerWidth
 window.addEventListener('resize',()=>{
  if(Math.abs(layout-innerWidth)>20){layout=innerWidth;pause()}

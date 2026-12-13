@@ -170,31 +170,20 @@ output{z-index:2}
  93%{transform:translateY(-8%) scale(1.04)}
  100%{transform:translateY(-48%) scale(.3) rotate(14deg)}
 }
-/* 목을 중심으로 한 번에 움직이고, 발은 반대편에 체중이 실릴 때만 든다. */
-#dance{--beat:.68s}
-.dancer,.groove,.toe,.tail,.notes{animation:weightShift var(--beat) ease-in-out infinite}
-.dancer{transform-origin:170px 206px;animation:weightShift var(--beat) ease-in-out infinite,kneeBend calc(var(--beat) / 2) ease-in-out infinite}
-.groove{transform-origin:170px 206px;animation-name:nod;animation-delay:-.045s}
-.tail{transform-origin:170px 262px;animation-name:bounceTail;animation-delay:.045s}
-.toe{animation-name:liftHeel;transform-origin:18px 14px}
-.toe.other{animation-delay:calc(var(--beat) / -2)}
-.notes{animation-name:music}
-.wiggle{animation:twinkle .17s ease-in-out alternate infinite}
-@keyframes weightShift{
- 0%,100%{transform:translate(-5px,0) rotate(7deg)}
- 50%{transform:translate(5px,0) rotate(-7deg)}
-}
-@keyframes kneeBend{50%{translate:0 7px}}
-@keyframes nod{
- 0%,100%{transform:rotate(-10deg)}
- 50%{transform:rotate(10deg)}
-}
-@keyframes bounceTail{
- 0%,100%{transform:translate(-4px,-3px) rotate(8deg)}
- 50%{transform:translate(4px,-3px) rotate(-8deg)}
-}
-@keyframes liftHeel{
- 0%,25%,75%,100%{transform:none}
- 50%{transform:translate(-7px,-6px) rotate(12deg)}
-}
+.notes{animation:music .62s ease-in-out infinite}
+.wiggle{animation:twinkle .16s ease-in-out alternate infinite}
 @keyframes music{50%{transform:translateY(-14px);opacity:.65}}
+#horizon{
+ display:none;position:absolute;pointer-events:none;
+ width:min(37vw,21dvh,210px);aspect-ratio:4/3;
+ left:max(0px,calc(50vw - 570px));top:max(env(safe-area-inset-top),7dvh);
+ transform:rotate(-16deg);filter:drop-shadow(0 0 14px #fb845952);
+ mask-image:radial-gradient(ellipse closest-side,#000 58%,#000c 72%,transparent 100%);
+}
+.home #horizon{display:block}
+@media(min-aspect-ratio:3/5){
+ #horizon{top:max(env(safe-area-inset-top),2dvh);left:max(env(safe-area-inset-left),2vw)}
+}
+@media(max-height:700px) and (max-aspect-ratio:3/5){
+ #horizon{top:max(env(safe-area-inset-top),1dvh);width:28vw}
+}

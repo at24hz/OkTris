@@ -35,7 +35,7 @@
  <image id="enemy2" width="40" height="40"/>
 </defs>
 </svg>
-<div class="space" aria-hidden="true"><div id="nebula"></div><div class="meteor"></div><div class="meteor second"></div><div class="planet"></div><div class="moon"></div></div>
+<div class="space" aria-hidden="true"><div id="nebula"></div><div class="meteor"></div><div class="meteor second"></div><video id="horizon" src="./horizon.mp4" poster="./horizon.jpg" muted loop playsinline preload="metadata"></video><div class="planet"></div><div class="moon"></div></div>
 <main>
 <header>
 <div id="pet"><svg viewBox="0 0 200 186"><use href="#bunny"/></svg></div>
@@ -48,27 +48,53 @@
   <defs>
    <linearGradient id="suit" x2=".1" y2="1"><stop stop-color="#feefff"/><stop offset=".6" stop-color="#dbbaff"/><stop offset="1" stop-color="#8368ec"/></linearGradient>
    <radialGradient id="floor"><stop stop-color="#fcbdff"/><stop offset=".72" stop-color="#9966fb"/><stop offset="1" stop-color="#4631bd"/></radialGradient>
-   <g id="boot" stroke="#4d217b" stroke-width="4">
-    <path d="M-16 -39Q0 -54 16 -39L14 -16Q14 -7 24 0Q30 14 15 15H-9Q-20 14 -16 -11Z" fill="url(#fur)"/>
-    <path d="M-15 11H21" stroke="#62eafa" stroke-width="7"/>
+   <clipPath id="helmetCut"><ellipse cx="0" cy="0" rx="72" ry="55"/></clipPath>
+   <g id="danceBoot" stroke="#4d217b" stroke-width="4">
+    <path d="M-16 -21Q3 -31 16 -19Q31 -16 30 -4Q29 2 18 2H-9Q-20 0 -16 -21" fill="url(#fur)"/>
+    <path d="M-13 -2H26" stroke="#62eafa" stroke-width="6"/>
    </g>
+   <path id="love" d="M0 17C-47 -11 -10 -30 0 -12C10 -30 47 -11 0 17Z" fill="#ff6ab7" stroke="#ffdcf3" stroke-width="3"/>
   </defs>
   <ellipse cx="170" cy="352" rx="131" ry="27" fill="url(#floor)" stroke="#7efaff" stroke-width="4"/>
   <ellipse cx="170" cy="349" rx="83" ry="13" fill="#43167d" opacity=".55"/>
-  <g transform="translate(134 331) scale(-1 1)"><g class="toe"><use href="#boot"/></g></g>
-  <g transform="translate(206 331)"><g class="toe other"><use href="#boot"/></g></g>
-  <g class="dancer">
-   <path d="M133 231Q91 232 76 198M206 232Q254 228 261 190" fill="none" stroke="#4d217b" stroke-width="37" stroke-linecap="round"/>
-   <path d="M133 231Q91 232 76 198M206 232Q254 228 261 190" fill="none" stroke="#ffeefe" stroke-width="29" stroke-linecap="round"/>
-   <path d="M170 182C125 182 124 215 115 245C100 296 117 319 170 319C223 319 240 296 225 245C216 215 215 182 170 182Z" fill="url(#suit)" stroke="#4d217b" stroke-width="5"/>
-   <path d="M119 238Q170 254 221 238" stroke="#8453d0" stroke-width="14" fill="none"/>
-   <path d="M117 241Q170 257 223 241" stroke="#ff80c4" stroke-width="7" fill="none"/>
-   <g class="tail">
-    <path d="M146 270C130 256 144 239 157 241C164 225 185 228 189 241C209 240 215 263 201 271C206 292 184 299 172 290C157 302 135 287 146 270" fill="url(#fur)" stroke="#7940a4" stroke-width="4"/>
-    <ellipse cx="164" cy="250" rx="10" ry="6" fill="white"/>
+  <g class="dancer" stroke-linecap="round">
+   <g id="farArm"><path stroke="#4d217b" stroke-width="37" fill="none"/><path stroke="#fceaff" stroke-width="29" fill="none"/></g>
+   <g id="legs"><path stroke="#4d217b" stroke-width="40" fill="none"/><path stroke="#d9bafa" stroke-width="31" fill="none"/></g>
+   <use id="shoeL" href="#danceBoot"/><use id="shoeR" href="#danceBoot"/>
+   <path id="onesie" fill="url(#suit)" stroke="#4d217b" stroke-width="5"/>
+   <g id="belt"><path fill="none" stroke="#855ad6" stroke-width="14"/><path fill="none" stroke="#ff85c6" stroke-width="7"/></g>
+   <use id="badge" href="#star"/>
+   <g id="puff">
+    <path d="M-24 4C-40 -10 -26 -27 -13 -25C-6 -41 15 -38 19 -25C39 -26 45 -3 31 5C36 26 14 33 2 24C-13 36 -35 21 -24 4" fill="url(#fur)" stroke="#7940a4" stroke-width="4"/>
+    <ellipse cx="-6" cy="-16" rx="10" ry="6" fill="white"/>
    </g>
-   <g class="groove"><use href="#bunny" x="70" y="36"/></g>
+   <g id="nearArm"><path stroke="#4d217b" stroke-width="37" fill="none"/><path stroke="#fff2ff" stroke-width="29" fill="none"/></g>
+   <g id="helmet">
+    <g stroke="#512780" stroke-width="4">
+     <use id="earL" href="#ear"/><use id="earR" href="#ear"/>
+     <rect x="-95" y="-17" width="190" height="42" rx="20" fill="#998aff"/>
+     <ellipse rx="84" ry="70" fill="url(#visor)" stroke="#acfaff"/>
+     <ellipse rx="73" ry="56" fill="url(#fur)"/>
+    </g>
+    <g clip-path="url(#helmetCut)">
+     <g id="helmetBack">
+      <path d="M-97 -8Q0 17 97 -8" fill="none" stroke="#9573dd" stroke-width="16"/>
+      <path d="M-97 -9Q0 16 97 -9" fill="none" stroke="#bca1ff" stroke-width="8"/>
+      <circle cy="5" r="23" fill="#7051b0" stroke="#d2fbff" stroke-width="3"/>
+      <use href="#star" transform="translate(0 5) scale(.72)"/>
+     </g>
+     <g id="expression">
+      <ellipse cx="-46" cy="13" rx="12" ry="7" fill="#ff99cb"/>
+      <ellipse cx="46" cy="13" rx="12" ry="7" fill="#ff99cb"/>
+      <g id="gaze"><use href="#eye" x="-30" y="-3"/><use href="#eye" x="30" y="-3"/></g>
+      <path d="M-12 10Q-7 17 0 10Q7 17 12 10M-9 14Q0 36 9 14" fill="#ff789a" stroke="#401c60" stroke-width="3.5" fill-rule="evenodd"/>
+     </g>
+    </g>
+    <path d="M-68 -29Q-59 -50 -29 -59M44 -50L50 -44" stroke="white" stroke-width="8" fill="none"/>
+    <use id="pin" href="#star"/>
+   </g>
   </g>
+  <g id="hearts"><use href="#love"/><use href="#love"/><use href="#love"/><use href="#love"/></g>
   <g class="notes" fill="#84ffff" stroke="#371667" stroke-width="2" paint-order="stroke" font-size="42">
    <text x="20" y="167">♪</text><text x="277" y="92" fill="#ff98e8">♫</text>
    <use href="#star" transform="translate(64 77) scale(.58) rotate(-10)"/>

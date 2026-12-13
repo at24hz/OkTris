@@ -135,3 +135,21 @@ test('폭발 음성과 그만 하기 후 기록 유지 및 새 판 시작',async
  await page.waitForTimeout(1500)
  await expect(page.locator('#start')).toBeVisible()
 })
+
+test('블랙홀은 시작 화면에서만 표시하고 오프라인 영상 구간도 제공',async({page,context})=>{
+ await page.goto('./')
+ const video=page.locator('#horizon')
+ await expect(video).toBeVisible()
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready})
+ await page.reload()
+ await page.waitForFunction(()=>navigator.serviceWorker.controller!==null)
+ await context.setOffline(true)
+ const result=await page.evaluate(async()=>{
+  const r=await fetch('./horizon.mp4',{headers:{Range:'bytes=12-109'}})
+  return [r.status,(await r.arrayBuffer()).byteLength]
+ })
+ expect(result).toEqual([206,98])
+ await page.tap('#start')
+ await expect(video).toBeHidden()
+ expect(await video.evaluate(v=>(v as HTMLVideoElement).paused)).toBe(true)
+})
