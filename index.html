@@ -31,11 +31,8 @@
   <path d="M88 129Q93 136 100 129Q107 136 112 129M92 133Q100 151 108 133" fill="#ff789a" stroke="#401c60" stroke-width="3.5" stroke-linecap="round"/>
   <use href="#star" transform="translate(161 78) rotate(14) scale(.81)"/>
  </g>
- <g id="jewel">
-  <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" stroke="#ffffffa8" stroke-width="2"/>
-  <path d="M4 22Q19 38 36 21V29Q36 37 28 37H12Q4 37 4 29" fill="#501086" opacity=".3"/>
-  <path d="M7 15Q7 7 17 7H25" stroke="white" opacity=".84" stroke-width="4" stroke-linecap="round" fill="none"/>
- </g>
+ <image id="enemy7" width="40" height="40"/>
+ <image id="enemy2" width="40" height="40"/>
 </defs>
 </svg>
 <div class="space" aria-hidden="true"><div id="nebula"></div><div class="meteor"></div><div class="meteor second"></div><div class="planet"></div><div class="moon"></div></div>
@@ -63,8 +60,8 @@
   <circle cx="390" cy="109" r="4" fill="#fff"/>
  </g>
  <g class="float">
-  <g transform="translate(18 88) rotate(-19) scale(.73)" color="#46d4fc"><use href="#jewel"/><use href="#jewel" y="40"/><use href="#jewel" x="40" y="40"/><use href="#jewel" x="80" y="40"/></g>
-  <g transform="translate(307 82) rotate(19) scale(.73)" color="#ff84c1"><use href="#jewel"/><use href="#jewel" x="40"/><use href="#jewel" x="40" y="40"/><use href="#jewel" x="80" y="40"/></g>
+  <g transform="translate(18 88) rotate(-19) scale(.73)" color="#46d4fc"><use href="#enemy7"/><use href="#enemy7" y="40"/><use href="#enemy7" x="40" y="40"/><use href="#enemy7" x="80" y="40"/></g>
+  <g transform="translate(307 82) rotate(19) scale(.73)" color="#ff84c1"><use href="#enemy2"/><use href="#enemy2" x="40"/><use href="#enemy2" x="40" y="40"/><use href="#enemy2" x="80" y="40"/></g>
   <use href="#star" transform="translate(82 47) rotate(-20) scale(.59)"/><use href="#star" transform="translate(347 70) rotate(20) scale(.48)"/>
  </g>
  <g transform="translate(99 6) rotate(6 100 120)"><g class="mascot"><use href="#bunny"/></g></g>
@@ -94,7 +91,7 @@
 <button id="start">게임 시작</button><button id="reset">다시 시작</button>
 <div class="hints"><span>탭 <em>회전</em></span><span>↔ <em>이동</em></span><span>↓ <em>내리기</em></span></div>
 <details><summary>조작법 및 설정</summary>
-<p>HOLD로 블록을 보관하고 DROP으로 즉시 내려놓으세요. 가로줄을 연속으로 채우면 콤보 점수를 얻어요.</p>
+<p>가로줄을 채우면 우주 악당들이 날아가요! HOLD로 블록을 보관하고 DROP으로 즉시 내려놓으세요. 연속으로 줄을 지우면 콤보 점수를 얻어요.</p>
 <label><input type="checkbox" id="left">왼손잡이</label><label><input type="checkbox" checked id="sound">소리</label><label><input type="checkbox" checked id="fx">효과</label>
 </details>
 </div></div>

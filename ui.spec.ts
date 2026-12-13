@@ -7,7 +7,7 @@ test('화면 전환과 터치 조작',async({page})=>{
   await expect(page.locator('dialog')).toBeVisible()
   await page.locator('#start').tap()
   await expect(page.locator('output')).toHaveText('0')
-  const box=(await page.locator('canvas').boundingBox())!
+  const box=(await page.locator('.board > canvas:first-child').boundingBox())!
   expect(box.height).toBeGreaterThan(height*.75)
   expect(box.y+box.height).toBeLessThanOrEqual(height)
   for(const id of ['pause','hold','drop']){
@@ -17,7 +17,7 @@ test('화면 전환과 터치 조작',async({page})=>{
    expect(button.y+button.height).toBeLessThanOrEqual(height)
    expect(button.x>=box.x+box.width||button.x+button.width<=box.x||button.y>=box.y+box.height||button.y+button.height<=box.y).toBe(true)
   }
-  await page.locator('canvas').tap()
+  await page.locator('.board > canvas:first-child').tap()
   await page.locator('#hold').tap()
   await expect(page.locator('#hold')).toBeDisabled()
   await page.locator('#drop').tap()
@@ -37,12 +37,16 @@ test('오프라인 재실행과 설정 저장',async({page,context})=>{
  await expect(page.locator('#start')).toBeVisible()
  await expect(page.locator('#left')).toBeChecked()
  await page.locator('#start').tap()
- await expect(page.locator('canvas')).toBeVisible()
+ await expect(page.locator('.board > canvas:first-child')).toBeVisible()
  await page.locator('#pause').tap()
  await expect(page.locator('h1')).toHaveText('일시정지')
 })
 test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
- await page.addInitScript(()=>{Math.random=()=>0})
+ await page.addInitScript(()=>{
+  const random=Math.random
+  let count=0
+  Math.random=()=>count++<13?0:random()
+ })
  await page.setViewportSize({width:402,height:874})
  await page.goto('./')
  await page.evaluate(()=>document.fonts.ready)
@@ -58,5 +62,31 @@ test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
  }
  await expect(page.locator('#score')).toHaveText('001850')
  await expect(page.locator('output')).toHaveText('✦ 4줄 +1850 ✦')
+ await expect(page.locator('.flying')).toHaveCount(40)
+ await page.waitForTimeout(280)
  await page.screenshot({path:'test-results/clear.png'})
+ await expect(page.locator('.flying')).toHaveCount(0)
+})
+
+test('서로 다른 악당이 한 줄을 완성한 뒤에도 조작 가능',async({page})=>{
+ await page.addInitScript(()=>{
+  const picks=[0,.75,0]
+  const random=Math.random
+  Math.random=()=>picks.shift()??random()
+ })
+ await page.setViewportSize({width:402,height:874})
+ await page.goto('./')
+ await page.tap('#start')
+ await expect(page.locator('output')).toHaveText('0')
+ for(const offset of [-3,0,3]){
+  for(let i=0;i<Math.abs(offset);i++)await page.keyboard.press(offset<0?'ArrowLeft':'ArrowRight')
+  await page.keyboard.press('Space')
+ }
+ await expect(page.locator('.flying')).toHaveCount(10)
+ await expect(page.locator('#score')).toHaveText('000100')
+ await page.waitForTimeout(320)
+ await page.screenshot({path:'test-results/flight.png'})
+ await page.tap('#hold')
+ await expect(page.locator('#hold')).toBeDisabled()
+ await expect(page.locator('.flying')).toHaveCount(0)
 })

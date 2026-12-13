@@ -2,8 +2,9 @@
 export const pieces=['1111','110/011','010/111','011/110','001/111','11/11','100/111'] as const
 const row=()=>Array<number>(10).fill(0)
 const pick=()=>1+Math.floor(Math.random()*pieces.length)
+export type ClearedRow={y:number,cells:number[]}
 export class Game {
- cleared:number[]=[]
+ cleared:ClearedRow[]=[]
  board=Array.from({length:18},row)
  queue=[pick(),pick(),pick()]
  id=0; held=0; used=false; over=false
@@ -43,7 +44,7 @@ export class Game {
   this.shape.forEach((r,j)=>r.forEach((v,i)=>{if(v)this.board[this.y+j][this.x+i]=this.id}))
   this.board=this.board.filter((r,y)=>{
    if(r.includes(0))return true
-   this.cleared.push(y)
+   this.cleared.push({y,cells:r})
    return false
   })
   const n=18-this.board.length

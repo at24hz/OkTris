@@ -126,7 +126,7 @@ details{font-size:15px}
 #pet{filter:drop-shadow(0 0 7px #85ceff99)}
 #hold{line-height:1}
 #next,#saved{gap:4px}
-b{background-size:100% 100%;box-shadow:none}
+b{background-size:100% 100%;background-blend-mode:soft-light;box-shadow:inset 0 1px #fff9,inset 0 -1px #31196355}
 .board{border-radius:13px;background:linear-gradient(160deg,#100d34fa,#070722f2 50%,#1e1148fa);box-shadow:0 0 26px #110b4c}
 .board:before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:16px;background:linear-gradient(140deg,#fff,var(--glow),#7446ff 35%,#f994ff 51%,#8864ff 68%,var(--glow),#fff);box-shadow:0 0 14px var(--glow)}
 canvas{position:relative;outline:2px solid #e3caff8c;box-shadow:inset 0 0 22px #9466ff3d;touch-action:none}
@@ -152,3 +152,7 @@ output{font-size:clamp(24px,8vw,48px);text-shadow:0 3px #ec4797,0 5px #7f218e,0 
  #stats,small{font-size:12px}
 }
 .quiet *,.quiet *:before,.quiet *:after{animation:none!important}
+
+/* 날아가는 악당은 게임판과 터치 영역을 공유하지 않는다. */
+canvas.flying{position:absolute;width:10%;height:auto;aspect-ratio:1;pointer-events:none;outline:none;box-shadow:none;border-radius:0;z-index:1}
+output{z-index:2}

@@ -40,7 +40,8 @@ test('세로 막대로 네 줄 제거 시 효과 위치와 별 보너스',()=>{
  for(const row of g.board.slice(-4))row.fill(5).fill(0,g.x,g.x+1)
  g.y=g.landing
  assert.equal(g.step(),4)
- assert.deepEqual(g.cleared,[14,15,16,17])
+ assert.deepEqual(g.cleared.map(row=>row.y),[14,15,16,17])
+ for(const {cells} of g.cleared)assert.deepEqual(cells,[5,5,5,1,5,5,5,5,5,5])
  assert.equal(g.stars,1)
  assert.equal(g.score,1850)
  assert.equal(g.board.flat().some(Boolean),false)

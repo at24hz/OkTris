@@ -1,12 +1,15 @@
 import {watchUpdates} from './updates.ts'
 import {Game,preview} from './game.ts'
-import {colors,gems,impact,sky} from './graphics.ts'
+import {colors,villains,face,impact,sky} from './graphics.ts'
 const el=(id:string)=>document.getElementById(id)!
 const canvas=document.querySelector('canvas')!,ctx=canvas.getContext('2d')!
 const modal=document.querySelector('dialog')!,msg=document.querySelector('output')!
 sky(el('nebula'))
-gems.forEach((gem,i)=>{
- if(gem)document.body.style.setProperty('--gem'+i,'url('+gem.toDataURL()+')')
+villains.forEach((sprite,i)=>{
+ if(!sprite)return
+ const url=sprite.toDataURL()
+ document.body.style.setProperty('--villain'+i,'url('+url+')')
+ document.getElementById('enemy'+i)?.setAttribute('href',url)
 })
 let g=new Game(),running=false,last=0,serial=0,audio:AudioContext|undefined
 let best=Number(localStorage.best||0),total=Number(localStorage.total||0),record=Number(localStorage.record||0)
@@ -20,14 +23,15 @@ for(const id of ['left','sound','fx']){
 }
 function mini(id:number){
  const rows=preview(id)
- return rows.length?'<i style="grid-template-columns:repeat('+rows[0].length+',auto)">'+rows.join('').split('').map(v=>v==='1'?'<b style="background-image:var(--gem'+id+')"></b>':'<span></span>').join('')+'</i>':''
+ return rows.length?'<i style="grid-template-columns:repeat('+rows[0].length+',auto)">'+rows.join('').split('').map(v=>v==='1'?'<b style="background-color:'+colors[id]+';background-image:var(--villain'+id+')"></b>':'<span></span>').join('')+'</i>':''
 }
-function draw(){
+let tick=-1
+function drawBoard(){
  const c=canvas.width/10
  ctx.setTransform(c,0,0,c,0,0)
  ctx.clearRect(0,0,10,18)
  g.board.forEach((r,y)=>r.forEach((id,x)=>{
-  if(id)ctx.drawImage(gems[id]!,x,y,1,1)
+  if(id)ctx.drawImage(face(id,x,y,tick),x,y,1,1)
   else{
    ctx.fillStyle='#978cff10'
    ctx.beginPath();ctx.roundRect(x+.035,y+.035,.93,.93,.15);ctx.fill()
@@ -46,16 +50,19 @@ function draw(){
  ctx.shadowColor=active
  ctx.shadowBlur=checked('fx')?c*.38:0
  g.shape.forEach((r,j)=>r.forEach((v,i)=>{
-  if(v)ctx.drawImage(gems[g.id]!,g.x+i,g.y+j,1,1)
+  if(v)ctx.drawImage(face(g.id,i,j,tick),g.x+i,g.y+j,1,1)
  }))
  ctx.shadowBlur=0
+}
+function draw(){
+ drawBoard()
  el('score').textContent=String(g.score).padStart(6,'0')
  el('stats').innerHTML='LV '+g.level+' · ★ '+g.stars+'<br>× '+g.combo+' COMBO'
  el('next').innerHTML=g.queue.map(mini).join('')
  el('saved').innerHTML=mini(g.held)
  ;(el('hold') as HTMLButtonElement).disabled=g.used
  el('pet').style.translate=(g.x-4)+'px'
- canvas.parentElement!.style.setProperty('--glow',g.board[3].some(Boolean)?'#ff5577':active)
+ canvas.parentElement!.style.setProperty('--glow',g.board[3].some(Boolean)?'#ff5577':colors[g.id])
 }
 new ResizeObserver(()=>{
  const unit=Math.max(1,Math.round(canvas.clientWidth*devicePixelRatio/10))
@@ -80,6 +87,7 @@ function begin(reset=false){
  audio??=new AudioContext();void audio.resume()
  document.body.classList.remove('home')
  document.querySelector('details')!.open=false
+ tick=-1
  modal.close();draw()
  const token=++serial
  let n=3
@@ -158,6 +166,10 @@ canvas.onpointermove=e=>{
 canvas.onpointerup=e=>{if(pointer!==e.pointerId)return;if(!moved)action('ArrowUp');pointer=-1}
 canvas.onpointercancel=()=>pointer=-1
 function frame(now:number){
+ if(running&&checked('fx')&&tick!==Math.floor(now/125)){
+  tick=Math.floor(now/125)
+  drawBoard()
+ }
  if(running&&now-last>=Math.max(95,850*.84**(g.level-1)))action('ArrowDown')
  requestAnimationFrame(frame)
 }
