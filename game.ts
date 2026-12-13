@@ -1,7 +1,9 @@
-const pieces=['111','10/11','111/010/010','110/011/010','111/101','11/11','100/100/111','010/111/010','110/010/011']
+// I, Z, T, S, L, O, J
+export const pieces=['1111','110/011','010/111','011/110','001/111','11/11','100/111'] as const
 const row=()=>Array<number>(10).fill(0)
 const pick=()=>1+Math.floor(Math.random()*pieces.length)
 export class Game {
+ cleared:number[]=[]
  board=Array.from({length:18},row)
  queue=[pick(),pick(),pick()]
  id=0; held=0; used=false; over=false
@@ -36,9 +38,14 @@ export class Game {
   this.held=this.id;this.used=true;this.spawn(old)
  }
  step(){
+  this.cleared=[]
   if(this.fits(this.x,this.y+1)){this.y++;return -1}
   this.shape.forEach((r,j)=>r.forEach((v,i)=>{if(v)this.board[this.y+j][this.x+i]=this.id}))
-  this.board=this.board.filter(r=>r.includes(0))
+  this.board=this.board.filter((r,y)=>{
+   if(r.includes(0))return true
+   this.cleared.push(y)
+   return false
+  })
   const n=18-this.board.length
   while(this.board.length<18)this.board.unshift(row())
   this.combo=n?this.combo+1:0

@@ -21,7 +21,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps webkit
       - run: npm run e2e
-      - run: sed -i "s/BUILD_ID/$GITHUB_SHA/" dist/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

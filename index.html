@@ -38,7 +38,7 @@
  </g>
 </defs>
 </svg>
-<div class="space" aria-hidden="true"><div class="planet"></div><div class="moon"></div></div>
+<div class="space" aria-hidden="true"><div id="nebula"></div><div class="meteor"></div><div class="meteor second"></div><div class="planet"></div><div class="moon"></div></div>
 <main>
 <header>
 <div id="pet"><svg viewBox="0 0 200 186"><use href="#bunny"/></svg></div>
@@ -56,23 +56,36 @@
 <div class="panel">
 <div class="hero" aria-hidden="true">
 <svg viewBox="0 0 400 304">
+ <g fill="none" transform="rotate(-14 200 127)">
+  <ellipse cx="200" cy="127" rx="195" ry="79" stroke="#feb0ff85" stroke-width="1.5"/>
+  <ellipse cx="200" cy="127" rx="203" ry="86" stroke="#a9f7ff77" stroke-dasharray="2 8"/>
+  <circle cx="143" cy="51" r="4" fill="#fff6ab"/>
+  <circle cx="390" cy="109" r="4" fill="#fff"/>
+ </g>
  <g class="float">
-  <g transform="translate(35 103) rotate(-19)" color="#46d4fc"><use href="#jewel"/><use href="#jewel" y="40"/><use href="#jewel" x="40" y="40"/></g>
-  <g transform="translate(312 108) rotate(18) scale(.88)" color="#ff84c1"><use href="#jewel"/><use href="#jewel" x="40"/><use href="#jewel" x="40" y="40"/></g>
+  <g transform="translate(18 88) rotate(-19) scale(.73)" color="#46d4fc"><use href="#jewel"/><use href="#jewel" y="40"/><use href="#jewel" x="40" y="40"/><use href="#jewel" x="80" y="40"/></g>
+  <g transform="translate(307 82) rotate(19) scale(.73)" color="#ff84c1"><use href="#jewel"/><use href="#jewel" x="40"/><use href="#jewel" x="40" y="40"/><use href="#jewel" x="80" y="40"/></g>
   <use href="#star" transform="translate(82 47) rotate(-20) scale(.59)"/><use href="#star" transform="translate(347 70) rotate(20) scale(.48)"/>
  </g>
- <g transform="translate(99 6) rotate(6 100 120)"><use href="#bunny"/></g>
+ <g transform="translate(99 6) rotate(6 100 120)"><g class="mascot"><use href="#bunny"/></g></g>
  <g transform="translate(14 181) skewX(-6)">
- <g id="logo" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="21">
-  <rect x="16" y="14" width="44" height="70" rx="22" stroke="#73faff"/>
-  <path d="M90 13V84M131 13L92 48L132 84" stroke="#65ffc0"/>
-  <path d="M159 14H209M184 14V84" stroke="#ffe158"/>
-  <path d="M234 84V14H257C289 14 286 51 257 51H237M254 53L278 84" stroke="#ff9b58"/>
-  <path d="M304 14V84" stroke="#ff75b3"/>
-  <path d="M371 20C343 -1 309 36 352 49C397 63 358 100 330 78" stroke="#c599ff"/>
+ <defs><g id="letters" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="16" y="14" width="44" height="70" rx="22" style="stroke:var(--ink,#73faff)"/>
+  <path d="M90 13V84M131 13L92 48L132 84" style="stroke:var(--ink,#65ffc0)"/>
+  <path d="M159 14H209M184 14V84" style="stroke:var(--ink,#ffe158)"/>
+  <path d="M234 84V14H257C289 14 286 51 257 51H237M254 53L278 84" style="stroke:var(--ink,#ff9b58)"/>
+  <path d="M304 14V84" style="stroke:var(--ink,#ff75b3)"/>
+  <path d="M371 20C343 -1 309 36 352 49C397 63 358 100 330 78" style="stroke:var(--ink,#c599ff)"/>
+ </g></defs>
+ <g id="logo" stroke-width="21">
+  <use href="#letters" y="10" style="--ink:#381667;stroke-width:28"/>
+  <use href="#letters" y="6" style="--ink:#7430af;stroke-width:25"/>
+  <use href="#letters" y="3"/>
+  <use href="#letters"/>
+  <path stroke="#fff" opacity=".83" stroke-width="5" fill="none" stroke-linecap="round" d="M15 30Q18 8 38 8M83 18V32M157 8H185M229 23V10H244M299 14V28M336 20Q342 8 356 10"/>
  </g></g>
  <g fill="url(#fur)" stroke="#512780" stroke-width="3"><ellipse cx="141" cy="184" rx="20" ry="15"/><ellipse cx="259" cy="184" rx="20" ry="15"/></g>
- <path d="M30 183q11 0 13-18 2 18 13 18-11 0-13 18-2-18-13-18M306 246q9 0 11-14 2 14 11 14-9 0-11 14-2-14-11-14" fill="white"/>
+ <path class="gleam" d="M30 183q11 0 13-18 2 18 13 18-11 0-13 18-2-18-13-18M306 246q9 0 11-14 2 14 11 14-9 0-11 14-2-14-11-14" fill="white"/>
 </svg>
 </div>
 <div class="menu">

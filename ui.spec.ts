@@ -41,3 +41,22 @@ test('오프라인 재실행과 설정 저장',async({page,context})=>{
  await page.locator('#pause').tap()
  await expect(page.locator('h1')).toHaveText('일시정지')
 })
+test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
+ await page.addInitScript(()=>{Math.random=()=>0})
+ await page.setViewportSize({width:402,height:874})
+ await page.goto('./')
+ await page.evaluate(()=>document.fonts.ready)
+ expect(await page.evaluate(()=>document.fonts.check('24px Jua','게임 시작'))).toBe(true)
+ await page.screenshot({path:'test-results/home.png'})
+ await page.tap('#start')
+ await expect(page.locator('output')).toHaveText('0')
+ for(let col=0;col<10;col++){
+  await page.keyboard.press('ArrowUp')
+  for(let i=0;i<Math.abs(col-3);i++)await page.keyboard.press(col<3?'ArrowLeft':'ArrowRight')
+  if(col===9)await page.screenshot({path:'test-results/before.png'})
+  await page.keyboard.press('Space')
+ }
+ await expect(page.locator('#score')).toHaveText('001850')
+ await expect(page.locator('output')).toHaveText('✦ 4줄 +1850 ✦')
+ await page.screenshot({path:'test-results/clear.png'})
+})
