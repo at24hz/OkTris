@@ -88,7 +88,6 @@ input{accent-color:#e84298;width:18px;height:18px}
  .records{padding:8px 0}#start,#pauseActions,details{margin-top:9px}#start{min-height:48px}
  .hints{margin-top:14px}
 }
-.quiet *,.quiet .space:after{animation:none}
 body:not(.home) .planet{opacity:.32}
 body:not(.home) .moon{opacity:.45}
 @media(min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){
@@ -155,7 +154,7 @@ output{font-size:clamp(24px,8vw,48px);text-shadow:0 3px #ec4797,0 5px #7f218e,0 
  #start{min-height:48px;font-size:24px}
  #stats,small{font-size:12px}
 }
-.quiet *,.quiet *:before,.quiet *:after{animation:none!important}
+.quiet *:not(#dance,#dance *),.quiet *:before,.quiet *:after{animation:none!important}
 
 /* 날아가는 악당은 게임판과 터치 영역을 공유하지 않는다. */
 canvas.flying{position:absolute;width:10%;height:auto;aspect-ratio:1;pointer-events:none;outline:none;box-shadow:none;border-radius:0;z-index:1}
@@ -164,18 +163,17 @@ output{z-index:2}
 #pauseActions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #quit{background:linear-gradient(#908ada,#635ab5 47%,#49408f 50%,#635cb4);box-shadow:inset 0 3px #fff4,0 4px #28205d,0 6px 12px #14073255}
 
-#dance{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse,#9948ebaa,#170a47cd 68%);animation:stage 2.8s .55s both}
-#dance svg{position:absolute;left:3%;top:19%;width:94%;overflow:visible;filter:drop-shadow(0 0 8px #cc8bff77);animation:entrance 2.8s .55s both}
-@keyframes stage{0%,100%{opacity:0}10%,90%{opacity:1}}
+#dance{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse,#9948ebaa,#170a47cd 68%);animation:stage var(--duration) var(--delay) both}
+#dance svg{position:absolute;left:3%;top:19%;width:94%;overflow:visible;filter:drop-shadow(0 0 8px #cc8bff77);animation:entrance var(--duration) var(--delay) both}
+@keyframes stage{0%,100%{opacity:0}5%,95%{opacity:1}}
 @keyframes entrance{
  0%{transform:translateY(45%) scale(.3) rotate(-15deg)}
- 12%{transform:translateY(-6%) scale(1.04)}
- 18%,86%{transform:none}
- 93%{transform:translateY(-8%) scale(1.04)}
+ 6%{transform:translateY(-4%) scale(1.03)}
+ 9%,93%{transform:none}
+ 96%{transform:translateY(-6%) scale(1.03)}
  100%{transform:translateY(-48%) scale(.3) rotate(14deg)}
 }
-.notes{animation:music .62s ease-in-out infinite}
-.wiggle{animation:twinkle .16s ease-in-out alternate infinite}
+.notes{animation:music .88s var(--delay) ease-in-out infinite}
 @keyframes music{50%{transform:translateY(-14px);opacity:.65}}
 #horizon{
  display:none;position:absolute;pointer-events:none;

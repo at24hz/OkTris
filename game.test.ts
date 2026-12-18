@@ -1,6 +1,27 @@
 import {test} from 'vitest'
 import assert from 'node:assert/strict'
 import {Game,pieces} from './game.ts'
+import {danceDuration,danceRig} from './dance.ts'
+
+test('모찌가 체중을 옮겨도 허리와 목이 이어지고 고개가 어깨보다 과하게 돌아가지 않는다',()=>{
+ const distance=(a:{x:number,y:number},b:{x:number,y:number})=>Math.hypot(a.x-b.x,a.y-b.y)
+ let prev=danceRig(0)
+ for(let ms=10;ms<=danceDuration;ms+=10){
+  const rig=danceRig(ms/1000)
+  assert.ok(Math.abs(distance(rig.hip,rig.waist)-33)<1e-6)
+  assert.ok(Math.abs(distance(rig.chest,rig.neck)-14)<1e-6)
+  assert.ok(Math.abs(rig.headYaw-rig.chestYaw)<75)
+  for(const joint of ['hip','waist','chest','neck','head'] as const){
+   assert.ok(distance(prev[joint],rig[joint])<3,`${ms}ms ${joint}`)
+  }
+  prev=rig
+ }
+ for(const t of [1.24,1.78,2.2,2.59,3.48,3.93]){
+  const {pelvis,shoulders}=danceRig(t)
+  assert.ok(pelvis*shoulders<0,`${t}초 골반과 어깨 기울기`)
+ }
+})
+
 test('모든 블록의 경계와 회전',()=>{
  for(let id=1;id<=pieces.length;id++){
   const g=new Game();g.spawn(id)

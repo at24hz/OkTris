@@ -4,7 +4,7 @@ test('화면 전환과 터치 조작',async({page})=>{
  await page.goto('./')
  for(const [width,height] of [[402,874],[466,678],[951,669],[669,951],[874,402],[678,466]]){
   await page.setViewportSize({width,height})
-  await expect(page.locator('dialog')).toBeVisible()
+  await expect(page.locator('dialog[aria-labelledby="title"]')).toBeVisible()
   await page.locator('#start').tap()
   await expect(page.locator('output')).toHaveText('0')
   const box=(await page.locator('.board > canvas:first-child').boundingBox())!
@@ -52,6 +52,8 @@ test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
  await page.evaluate(()=>document.fonts.ready)
  expect(await page.evaluate(()=>document.fonts.check('24px Jua','게임 시작'))).toBe(true)
  await page.screenshot({path:'test-results/home.png'})
+ await expect(page.locator('#openDance, #studio')).toHaveCount(0)
+ await expect(page.locator('.board #dance')).toHaveCount(1)
  await page.tap('#start')
  await expect(page.locator('output')).toHaveText('0')
  for(let col=0;col<10;col++){
@@ -70,7 +72,7 @@ test('주아체 표시와 네 줄 동시 제거 연출',async({page})=>{
  await page.tap('#hold')
  await expect(page.locator('#hold')).toBeEnabled()
  await page.screenshot({path:'test-results/dance.png'})
- await expect(page.locator('#dance')).toBeHidden()
+ await expect(page.locator('#dance')).toBeHidden({timeout:6500})
  await page.tap('#hold')
  await expect(page.locator('#hold')).toBeDisabled()
 })
@@ -226,4 +228,73 @@ test('시작 화면과 게임의 배경은 상단 끝까지, 조작부는 안전
  const drop=(await page.locator('#drop').boundingBox())!
  expect(drop.y+drop.height).toBeLessThanOrEqual(874-34)
  await page.screenshot({path:'test-results/inset-game.png'})
+})
+
+test.describe('개발 서버',()=>{
+ test.use({baseURL:'http://127.0.0.1:4175/OkTris/'})
+
+ test('춤 전체에서 헬멧 아래 양쪽이 우주복과 겹친다',async({page})=>{
+  await page.goto('./')
+  await page.tap('#openDance')
+  const gaps=await page.locator('#seek').evaluate((seek:HTMLInputElement)=>{
+   const helmet=document.querySelector<SVGGElement>('#helmet')!
+   const jacket=document.querySelector<SVGPathElement>('#jacket')!
+   const gaps:number[]=[]
+   for(let ms=0;ms<=Number(seek.max);ms+=Number(seek.step)){
+    seek.value=String(ms)
+    seek.dispatchEvent(new Event('input'))
+    const matrix=helmet.transform.baseVal.consolidate()!.matrix
+    // 헬멧 하단 테두리에서 안쪽으로 들어온 두 점을 상의 좌표계에서 검사한다.
+    if([-15,15].some(x=>!jacket.isPointInFill(new DOMPoint(x,60).matrixTransform(matrix))))gaps.push(ms)
+   }
+   return gaps
+  })
+  expect(gaps).toEqual([])
+ })
+
+ test('모찌 댄스 미리보기 재생과 탐색',async({page})=>{
+  await page.setViewportSize({width:375,height:667})
+  await page.goto('./')
+  await page.tap('#openDance')
+  const seek=page.locator('#seek')
+  const play=page.locator('#playDance')
+  await expect(play).toHaveText('일시 정지')
+  await play.tap()
+  const paused=await seek.inputValue()
+  await page.waitForTimeout(150)
+  expect(await seek.inputValue()).toBe(paused)
+  await expect(seek).toHaveAttribute('max','5000')
+  await expect(page.locator('#duration')).toHaveText('5.00초')
+  await seek.fill('1100')
+  await expect(page.locator('#helmetBack')).toHaveAttribute('opacity','1')
+  await seek.fill('1800')
+  await expect(page.locator('#expression')).toHaveAttribute('opacity','1')
+  await expect(page.locator('#elapsed')).toHaveText('1.80초')
+  const times=await page.locator('#dance').evaluate(d=>d.getAnimations({subtree:true}).map(a=>a.currentTime))
+  expect(times).toEqual([1800,1800,1800])
+  await page.screenshot({path:'test-results/preview.png'})
+  await page.selectOption('#speed','.25')
+  await play.tap()
+  await page.waitForTimeout(400)
+  expect(Number(await seek.inputValue())).toBeGreaterThan(1800)
+  expect(Number(await seek.inputValue())).toBeLessThan(2050)
+  await seek.fill('4410')
+  await expect(page.locator('#wink')).toHaveAttribute('opacity','1')
+  await seek.fill('4950')
+  await page.selectOption('#speed','1')
+  await play.tap()
+  await expect.poll(async()=>Number(await seek.inputValue())).toBeLessThan(1400)
+  await page.uncheck('#loopDance')
+  await seek.fill('4900')
+  await play.tap()
+  await expect(play).toHaveText('다시 재생')
+  await play.tap()
+  await expect(play).toHaveText('일시 정지')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.board #dance')).toHaveCount(1)
+  await page.setViewportSize({width:667,height:375})
+  await page.tap('#openDance')
+  await expect(play).toBeInViewport()
+  await page.tap('#closeDance')
+ })
 })

@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-개발 주소는 http://localhost:5173/OkTris/ 입니다. npm test로 게임 규칙을 확인합니다. npm run build로 dist를 생성합니다. npx playwright install webkit 이후 npm run e2e로 화면 전환과 오프라인 재실행을 확인합니다. node preview.mjs는 상위 폴더에 오프라인 미리보기 HTML을 생성합니다.
+개발 주소는 http://localhost:5173/OkTris/ 입니다. `npm run dev`로 실행할 때만 시작 화면에 **모찌 댄스 미리보기**가 표시됩니다. 배포판에서는 효과를 켜고 네 줄을 동시에 지우면 모찌가 춤을 춥니다.
+
+npm test로 게임 규칙을 확인합니다. npm run build로 dist를 생성합니다. npx playwright install webkit 이후 npm run e2e로 화면 전환과 오프라인 재실행을 확인합니다. node preview.mjs는 상위 폴더에 오프라인 미리보기 HTML을 생성합니다.
 
 ## 배포
 

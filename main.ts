@@ -1,4 +1,4 @@
-import {pose} from './dance.ts'
+import {pose,danceDuration} from './dance.ts'
 import {createVoices,cry} from './sound.ts'
 import {watchUpdates} from './updates.ts'
 import {Game,preview} from './game.ts'
@@ -81,11 +81,17 @@ new ResizeObserver(()=>{
  canvas.width=unit*10;canvas.height=unit*18;draw()
 }).observe(canvas)
 const dance=el('dance')
+const danceDelay=550
+dance.style.setProperty('--duration',danceDuration+'ms')
+dance.style.setProperty('--delay',danceDelay+'ms')
+if(import.meta.env?.DEV){
+ void import('./dance-preview.ts').then(({setupDancePreview})=>setupDancePreview(dance))
+}
 function celebrate(){
  running=false
  pointer=-1
  const token=++serial
- const start=performance.now()+550
+ const start=performance.now()+danceDelay
  dance.hidden=false
  function animate(now:number){
   if(token!==serial||dance.hidden)return
@@ -98,7 +104,7 @@ function celebrate(){
   dance.hidden=true
   last=performance.now()
   running=true
- },3350)
+ },danceDelay+danceDuration)
 }
 function menu(title:string){
  dance.hidden=true
